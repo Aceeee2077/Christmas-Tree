@@ -54,6 +54,16 @@ main[data-intro] .greeting{opacity:0}
  #cam{width:35px;padding:0}
  #cam span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+@media(pointer:coarse){
+ header,footer{left:max(3.6%,calc(env(safe-area-inset-left) + 8px));right:max(3.6%,calc(env(safe-area-inset-right) + 8px))}
+ header{top:max(12px,calc(env(safe-area-inset-top) + 8px))}
+ footer{bottom:max(8px,calc(env(safe-area-inset-bottom) + 4px))}
+ .round,.pill{height:44px}.round{width:44px}.textbtn{min-height:44px}
+ .panel{left:max(3.6%,calc(env(safe-area-inset-left) + 8px));bottom:calc(80px + env(safe-area-inset-bottom));max-height:calc(100dvh - 110px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overscroll-behavior:contain}
+}
+@media(max-width:375px) and (pointer:coarse){
+ #cam{width:44px}.brand{font-size:19px}
+}
 </style></head><body><main>
 <canvas id="aurora" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
 <div class="code-window" aria-hidden="true"><div class="code-reel" id="codeReel"></div></div>
@@ -677,6 +687,7 @@ let dpr=Math.min(devicePixelRatio||1,mobile?1.45:1.8),distance=12,zoom=1,targetZ
 let auroraTime=0,lastAuroraFrame=-Infinity;
 function resize(){
  const w=view.clientWidth,h=view.clientHeight;
+ if(w===0||h===0)return;
  renderer.setPixelRatio(dpr);
  renderer.setSize(w,h,false);
  camera.aspect=w/h;
@@ -695,7 +706,9 @@ function resize(){
  aurora.height=Math.max(2,Math.round(h*auroraScale));
  drawAurora(auroraTime);
 }
-resize();addEventListener('resize',resize);
+resize();
+if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(view);
+else addEventListener('resize',resize);
 const pointers=new Map();let dragged=false,pinchDist=0,downX=0,downY=0,burstAt=-10,clock=0,handSpread=0,palmX=null,palmY=null;
 function zoomBy(f){targetZoom=clamp(targetZoom*f,.69,1.75)}
 function tiltBy(angle){targetPitch=clamp(targetPitch+angle,-.30,.49)}
@@ -703,9 +716,19 @@ function reset(){cursorNdc.set(0,.158);targetYaw=yaw+Math.atan2(-Math.sin(yaw),M
 function burst(){burstAt=clock}
 const ray=new THREE.Raycaster(),treeInv=new THREE.Matrix4(),testRay=new THREE.Ray();
 function onTree(x,y){ray.setFromCamera(new THREE.Vector2(x/view.clientWidth*2-1,1-y/view.clientHeight*2),camera);treeInv.copy(tree.matrixWorld).invert();testRay.copy(ray.ray).applyMatrix4(treeInv);for(let j=0;j<=18;j++){let t=j/18,center=new THREE.Vector3(0,-2.13+4.69*t,0);if(testRay.distanceToPoint(center)<1.82*Math.pow(1-t,.82)+.12)return true}return false}
-view.onpointerdown=e=>{if(e.button!==0)return;if(following)aimCursor(e.clientX,e.clientY);view.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===1){downX=e.clientX;downY=e.clientY;dragged=false}else{dragged=true;let [a,b]=pointers.values();pinchDist=Math.hypot(a[0]-b[0],a[1]-b[1])}};
-view.onpointermove=e=>{let old=pointers.get(e.pointerId),x=e.clientX,y=e.clientY;if(following&&pointers.size<2)aimCursor(x,y);if(!old){if(!following&&e.pointerType==='mouse'){hoverX=x/innerWidth-.5;hoverY=y/innerHeight-.5}return}pointers.set(e.pointerId,[x,y]);if(pointers.size>1){let [a,b]=pointers.values(),d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>0&&pinchDist>0)zoomBy(d/pinchDist);pinchDist=d;return}if(Math.hypot(x-downX,y-downY)>5)dragged=true;if(dragged&&!following){targetYaw+=(x-old[0])*.009;tiltBy((y-old[1])*.004)}};
-view.onpointerup=e=>{if(!dragged&&pointers.has(e.pointerId)&&(following||onTree(e.clientX,e.clientY)))burst();pointers.delete(e.pointerId)};view.onlostpointercapture=view.onpointercancel=e=>pointers.delete(e.pointerId);view.onpointerleave=()=>{hoverX=hoverY=0};view.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-120,120)*.0015))},{passive:false});
+function pinchDistance(){
+ const [a,b]=pointers.values();
+ return b?Math.hypot(a[0]-b[0],a[1]-b[1]):0;
+}
+function releasePointer(e){
+ pointers.delete(e.pointerId);
+ pinchDist=pinchDistance();
+}
+view.onpointerdown=e=>{if(e.button!==0)return;if(following)aimCursor(e.clientX,e.clientY);view.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===1){downX=e.clientX;downY=e.clientY;dragged=false}else{dragged=true;pinchDist=pinchDistance()}};
+view.onpointermove=e=>{let old=pointers.get(e.pointerId),x=e.clientX,y=e.clientY;if(following&&pointers.size<2)aimCursor(x,y);if(!old){if(!following&&e.pointerType==='mouse'){hoverX=x/innerWidth-.5;hoverY=y/innerHeight-.5}return}pointers.set(e.pointerId,[x,y]);if(pointers.size>1){let d=pinchDistance();if(d>0&&pinchDist>0)zoomBy(d/pinchDist);pinchDist=d;return}if(Math.hypot(x-downX,y-downY)>5)dragged=true;if(dragged&&!following){targetYaw+=(x-old[0])*.009;tiltBy((y-old[1])*.004)}};
+view.onpointerup=e=>{if(!dragged&&pointers.has(e.pointerId)&&(following||onTree(e.clientX,e.clientY)))burst();releasePointer(e)};
+view.onlostpointercapture=view.onpointercancel=releasePointer;
+view.onpointerleave=()=>{hoverX=hoverY=0};view.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-120,120)*.0015))},{passive:false});
 view.onkeydown=e=>{
  if(following&&e.key.startsWith('Arrow')){
   e.preventDefault();
