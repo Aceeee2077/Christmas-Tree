@@ -50,4 +50,5 @@ server.on('error', error => {
 });
 server.listen(port, host, () => {
   console.log(`请用同一 Wi-Fi 下的手机浏览器打开 http://${host}:${port}/`);
+  console.log('也可以在电脑浏览器打开后，用「场景设置 → 手机扫码打开」生成二维码。');
 });

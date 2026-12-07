@@ -64,10 +64,40 @@ main[data-intro] .greeting{opacity:0}
 @media(max-width:375px) and (pointer:coarse){
  #cam{width:44px}.brand{font-size:19px}
 }
-</style></head><body><main>
+main[data-scene="snow"]{background:radial-gradient(ellipse at 74% 10%,#1b3050 0%,transparent 56%),radial-gradient(ellipse at 26% 28%,#0c2038 0%,transparent 62%),linear-gradient(#050b16,#03070f 62%,#020406)}
+main[data-scene="hearth"]{background:radial-gradient(ellipse at 50% 92%,#3d1a08 0%,transparent 58%),radial-gradient(ellipse at 82% 12%,#1c0f07 0%,transparent 58%),linear-gradient(#0e0704,#070302 62%,#030101)}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dedication{margin:15px 0 0;font:13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.32em;text-indent:.32em;color:#d9c391}
+.wish{margin:16px auto 0;max-width:min(600px,82vw);font:italic 16px/1.7 "Baskerville","Times New Roman",serif;color:#d9cfb6}
+.panel{width:262px;max-height:calc(100dvh - 170px)}
+.panel .stack{display:block;padding:7px 0}
+.panel .stack-text{display:block;margin-bottom:6px;color:var(--muted);font-size:11px;letter-spacing:.06em}
+.panel input[type=text],.panel select{width:100%;height:34px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#09110d;color:#e9e3d3;font:inherit;font-size:12px;outline:none}
+.panel input[type=text]:focus,.panel select:focus{border-color:#a89260;box-shadow:0 0 0 2px #c9ad6822}
+.panel select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a79c7c 50%),linear-gradient(135deg,#a79c7c 50%,transparent 50%);background-position:calc(100% - 16px) 14px,calc(100% - 11px) 14px;background-size:5px 5px;background-repeat:no-repeat}
+.panel input[type=range]{width:100%;margin:6px 0 2px;accent-color:#c7b07f}
+.ghostbtn{width:100%;border:1px solid var(--line);border-radius:9px;background:#0f1813;color:#d8d3c2;font:inherit;font-size:11px;letter-spacing:.08em;padding:9px 10px;margin-top:10px}
+.ghostbtn:hover{background:#1a241c;border-color:#a89260}
+.panel-actions{display:flex;gap:8px;margin-top:12px}
+.panel-actions .ghostbtn{margin-top:0}
+.note-pop{position:absolute;z-index:6;pointer-events:none;color:#ffd98a;font:17px/1 Georgia,serif;text-shadow:0 0 14px #ffcf6e;animation:note-pop .95s ease-out forwards}
+@keyframes note-pop{0%{opacity:0;transform:translate(-50%,-40%) scale(.6)}22%{opacity:1}100%{opacity:0;transform:translate(-50%,-190%) scale(1.25)}}
+.qr-modal{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#020605cf;backdrop-filter:blur(5px)}
+.qr-card{position:relative;width:min(310px,86vw);padding:22px 22px 18px;border:1px solid var(--line);border-radius:16px;background:#0b1410;text-align:center;box-shadow:0 26px 70px #000b}
+.qr-card h2{margin:0 0 14px;font:italic 20px Georgia,serif;color:#eddfb9;letter-spacing:-.02em}
+#qrCanvas{width:200px;height:200px;border-radius:9px;background:#f4edd9}
+.qr-url{margin:12px 0 0;font-size:10px;line-height:1.5;color:#a8ada4;word-break:break-all}
+.qr-close{position:absolute;top:6px;right:9px;background:transparent;border:0;color:#c3c4b9;font-size:22px;line-height:1;padding:7px}
+.qr-close:hover{background:transparent;color:#fff}
+.qr-hint{margin:12px 0 0;font-size:10px;line-height:1.6;color:#8f958b}
+.qr-hint[data-warn="true"]{color:#dca75f}
+.qr-card .ghostbtn{margin-top:12px}
+@media(max-width:650px){.panel{width:min(262px,calc(100vw - 26px));left:13px;max-height:calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.dedication{letter-spacing:.26em;text-indent:.26em;font-size:11.5px}.wish{font-size:14px}}
+</style></head><body><main data-scene="aurora">
 <canvas id="aurora" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas>
 <div class="code-window" aria-hidden="true"><div class="code-reel" id="codeReel"></div></div>
-<canvas id="view" aria-label="互动立体圣诞树，按空格爆散，方向键旋转视角，加减键缩放" tabindex="0"></canvas>
+<canvas id="view" aria-label="互动立体圣诞树，按空格爆散，点击挂球奏乐，方向键旋转视角，加减键缩放" tabindex="0"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="musicNote" viewBox="0 0 24 24"><path d="M9 18V6l11-3v12M9 9l11-3"/><ellipse cx="6.3" cy="18.3" rx="2.7" ry="1.8"/><ellipse cx="17.3" cy="15.3" rx="2.7" ry="1.8"/></symbol>
 <symbol id="musicPause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="2.2"/></symbol>
@@ -77,7 +107,7 @@ main[data-intro] .greeting{opacity:0}
 <header><div class="brand"><span class="emblem">✧</span>Christmas Tree</div><div class="actions">
 <button class="round" id="musicBtn" type="button" aria-label="圣诞背景音乐" aria-pressed="false" title="播放 Jingle Bells"><svg class="ico" aria-hidden="true"><use class="music-note" href="#musicNote"/><use class="music-pause" href="#musicPause"/></svg></button>
 <button class="pill" id="cam" aria-pressed="false"><svg class="ico"><use href="#hand"/></svg><span>手势控制</span></button><button class="round" id="fullBtn" aria-label="切换全屏" title="切换全屏"><svg class="ico"><use href="#full"/></svg></button></div></header>
-<div class="greeting"><div class="flourish" aria-hidden="true">✧</div><h1>Merry Christmas</h1></div>
+<div class="greeting"><div class="flourish" aria-hidden="true">✧</div><p class="dedication" id="dedication" hidden></p><h1>Merry Christmas</h1><p class="wish" id="wishLine" hidden></p></div>
 <footer><button class="textbtn" id="settings" aria-expanded="false" aria-controls="panel"><svg class="ico"><use href="#tune"/></svg>场景设置</button><div class="hints" id="followHints" hidden><span><svg class="ico"><use href="#spark"/></svg><b class="desktop" style="font-weight:400">移动光标引导圣诞老人</b><b class="touch" style="font-weight:400">拖动手指引导圣诞老人</b></span><span>快速移动留下星尘</span></div><div class="hints" id="treeHints"><span><svg class="ico"><use href="#orbit"/></svg>拖动旋转</span><span><svg class="ico"><use href="#mouse"/></svg><b class="desktop" style="font-weight:400">滚轮缩放</b><b class="touch" style="font-weight:400">双指缩放</b></span><span><svg class="ico"><use href="#spark"/></svg>轻点爆散</span></div><button class="textbtn" id="resetBtn"><svg class="ico"><use href="#reset"/></svg>复位视角</button></footer>
 <div class="panel" id="panel" hidden>
 <fieldset class="palette"><legend>粒子模式</legend><div class="choices">
@@ -88,7 +118,33 @@ main[data-intro] .greeting{opacity:0}
 <label><input type="radio" name="palette" value="evergreen" checked><span class="swatch" style="--low:#236844;--high:#c6dcb7"></span>松绿原色</label>
 <label><input type="radio" name="palette" value="gold"><span class="swatch" style="--low:#a86219;--high:#ffe6a7"></span>金色渐变</label>
 <label><input type="radio" name="palette" value="pink"><span class="swatch" style="--low:#a03d63;--high:#ffd3e4"></span>粉色渐变</label>
-</div></fieldset><label>自动旋转<input id="spin" type="checkbox" checked></label><label>飘雪<input id="snowToggle" type="checkbox" checked></label><label>柔光<input id="bloom" type="checkbox" checked></label><label>背景动效<input id="backgroundMotion" type="checkbox" checked></label></div><div class="message" id="msg" role="status"></div><video id="video" muted playsinline hidden></video>
+</div></fieldset>
+<fieldset class="palette"><legend>场景主题</legend><div class="choices">
+<label><input type="radio" name="scene" value="aurora" checked><span class="swatch" style="--low:#1b2f63;--high:#59e3b0"></span>林间极光</label>
+<label><input type="radio" name="scene" value="snow"><span class="swatch" style="--low:#12294a;--high:#d6e8ff"></span>室外雪夜</label>
+<label><input type="radio" name="scene" value="hearth"><span class="swatch" style="--low:#3a1608;--high:#ffcf8a"></span>壁炉暖光</label>
+</div></fieldset>
+<fieldset class="palette"><legend>贺卡祝福</legend>
+<label class="stack"><span class="stack-text">送给</span><input id="toInput" type="text" maxlength="24" placeholder="名字（可选）" autocomplete="off"></label>
+<label class="stack"><span class="stack-text">祝福语</span><input id="wishInput" type="text" maxlength="60" placeholder="一句祝福（可选）" autocomplete="off"></label>
+<button class="ghostbtn" id="copyCard" type="button">复制贺卡链接</button>
+</fieldset>
+<fieldset class="palette"><legend>音乐</legend>
+<label class="stack"><span class="stack-text">曲目</span><select id="trackSelect"><option value="jingle">铃儿响叮当</option><option value="wish">我们祝你圣诞快乐</option></select></label>
+<label class="stack"><span class="stack-text">音量</span><input id="volume" type="range" min="0" max="100" value="70"></label>
+</fieldset>
+<label>自动旋转<input id="spin" type="checkbox" checked></label><label>飘雪<input id="snowToggle" type="checkbox" checked></label><label>柔光<input id="bloom" type="checkbox" checked></label><label>背景动效<input id="backgroundMotion" type="checkbox" checked></label>
+<div class="panel-actions"><button class="ghostbtn" id="qrBtn" type="button">手机扫码打开</button><button class="ghostbtn" id="resetSettings" type="button">恢复默认</button></div>
+</div>
+<div class="qr-modal" id="qrModal" hidden><div class="qr-card" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+<button class="qr-close" id="qrClose" type="button" aria-label="关闭二维码">×</button>
+<h2 id="qrTitle">手机扫码打开</h2>
+<canvas id="qrCanvas" width="200" height="200"></canvas>
+<p class="qr-url" id="qrUrl"></p>
+<button class="ghostbtn" id="qrCopy" type="button">复制链接</button>
+<p class="qr-hint" id="qrHint">在电脑上打开本页，用手机连同一 Wi-Fi 后扫码。二维码由页面按需联网生成。</p>
+</div></div>
+<div class="message" id="msg" role="status"></div><video id="video" muted playsinline hidden></video>
 </main>
 <!-- Three.js r160 · MIT License · Copyright 2010-2023 Three.js Authors.
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
@@ -110,16 +166,27 @@ const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<700;
 let seed=18935;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const clamp=THREE.MathUtils.clamp,mix=THREE.MathUtils.lerp;
 const main=document.querySelector('main'),reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const SETTINGS_KEY='christmas-tree.settings';
+let savedSettings={};try{savedSettings=JSON.parse(localStorage.getItem(SETTINGS_KEY))||{}}catch{}
+function saveSettings(patch){
+ let next={};try{next=JSON.parse(localStorage.getItem(SETTINGS_KEY))||{}}catch{}
+ Object.assign(next,patch);savedSettings=next;
+ try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(next))}catch{}
+}
+const savedScene=['aurora','snow','hearth'].includes(savedSettings.scene)?savedSettings.scene:'aurora';
+main.dataset.scene=savedScene;
 const backgroundMotion=$('backgroundMotion');
 const drawStart=.42,drawDuration=3.5,drawEnd=drawStart+drawDuration,introDuration=4.65;
 let introClock=reducedMotion.matches?introDuration:0;
 main.toggleAttribute('data-intro',introClock<introDuration);
-backgroundMotion.checked=!reducedMotion.matches;
-if(reducedMotion.matches){$('spin').checked=false;$('snowToggle').checked=false}
+backgroundMotion.checked=reducedMotion.matches?false:savedSettings.background!==false;
+$('spin').checked=reducedMotion.matches?false:savedSettings.spin!==false;
+$('snowToggle').checked=reducedMotion.matches?false:savedSettings.snow!==false;
+$('bloom').checked=savedSettings.bloom!==false;
 function syncBackgroundMotion(){
  main.toggleAttribute('data-background-paused',!backgroundMotion.checked);
 }
-backgroundMotion.addEventListener('change',syncBackgroundMotion);
+backgroundMotion.addEventListener('change',()=>{syncBackgroundMotion();saveSettings({background:backgroundMotion.checked})});
 reducedMotion.addEventListener('change',event=>{
  backgroundMotion.checked=!event.matches;
  syncBackgroundMotion();
@@ -131,11 +198,14 @@ reducedMotion.addEventListener('change',event=>{
  }
 });
 syncBackgroundMotion();
+for(const [id,key] of [['spin','spin'],['snowToggle','snow'],['bloom','bloom']]){
+ const input=$(id);input.addEventListener('change',()=>saveSettings({[key]:input.checked}));
+}
 let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:view,antialias:false,alpha:true,powerPreference:'high-performance'})}catch(e){main.removeAttribute('data-intro');msg.textContent='当前浏览器无法创建 WebGL 场景。请启用硬件加速，或使用支持 WebGL 的浏览器重新打开。';throw e}
 renderer.setClearColor(0,0);renderer.autoClear=true;
 const scene=new THREE.Scene(),tree=new THREE.Group(),camera=new THREE.PerspectiveCamera(39,1,.1,80);scene.add(tree);
-const uniforms={uTime:{value:0},uSpread:{value:0},uScale:{value:1},uIntro:{value:introClock},uVolume:{value:1}};
+const uniforms={uTime:{value:0},uSpread:{value:0},uScale:{value:1},uIntro:{value:introClock},uVolume:{value:1},uBeat:{value:0}};
 const cursorNdc=new THREE.Vector2(0,.158);
 const desiredCenter=new THREE.Vector3(),head=new THREE.Vector3(),middle=new THREE.Vector3(),tail=new THREE.Vector3();
 Object.assign(uniforms,{
@@ -156,7 +226,7 @@ function setMotionMode(){
   head.set(0,0,-camera.position.length());middle.copy(head);tail.copy(head);
  }
 }
-$('treeMode').onchange=$('followMode').onchange=setMotionMode;
+$('treeMode').onchange=$('followMode').onchange=()=>{setMotionMode();saveSettings({mode:following?'follow':'tree'})};
 function aimCursor(x,y){
  cursorNdc.set(clamp(2*x/view.clientWidth-1,-1,1),clamp(1-2*y/view.clientHeight,-1,1));
 }
@@ -411,7 +481,7 @@ const solidVertex=`
  }`;
 const solidFragment=`
  uniform vec2 uPalette;
- uniform float uIntro,uVolume;
+ uniform float uIntro,uVolume,uBeat;
  uniform bool uMetal;
  varying vec3 vSurface,vNormal,vWorld,vLocal;
  varying float vGrain;
@@ -437,6 +507,7 @@ const solidFragment=`
    float inner=smoothstep(0.,.97,length(vLocal.xz)/(1.76*pow(1.-height,.88)+.10));
    c*=mix(.46,1.,inner)*(.52+.54*diffuse+.23*rimLight);
    c+=vec3(.042,.086,.063)*rimLight*inner;
+   c*=1.+uBeat*.05;
   }else{
    vec3 reflected=reflect(-viewDir,normal);
    float broad=pow(max(0.,dot(reflected,key)),8.);
@@ -444,12 +515,13 @@ const solidFragment=`
    float edge=pow(1.-max(0.,dot(normal,viewDir)),2.5);
    c*=.22+.47*diffuse+.32*broad;
    c+=vec3(1.,.89,.65)*(.76*shine+.11*broad)+vec3(.30,.43,.37)*(.34*rimLight+.31*edge);
+   c+=vec3(1.,.9,.7)*uBeat*(.10+.36*shine+.08*broad);
   }
   gl_FragColor=vec4(c,1.);
  }`;
 function solidMaterial(metal,side=THREE.FrontSide){
  return new THREE.ShaderMaterial({
-  uniforms:{uIntro:uniforms.uIntro,uPalette:uniforms.uPalette,uVolume:uniforms.uVolume,uMetal:{value:metal}},
+  uniforms:{uIntro:uniforms.uIntro,uPalette:uniforms.uPalette,uVolume:uniforms.uVolume,uBeat:uniforms.uBeat,uMetal:{value:metal}},
   vertexShader:solidVertex,fragmentShader:solidFragment,side,
   defaultAttributeValues:{surfaceTint:[1,1,1],grain:[.5]}
  });
@@ -517,7 +589,7 @@ vec3 canopyTint(vec3 original,float y,float variation){
  float luster=.40+.93*dot(original,vec3(.21,.72,.07));
  return original*(1.-uPalette.x-uPalette.y)+(gold*uPalette.x+pink*uPalette.y)*luster;
 }
-attribute vec3 tint,offset;attribute float radius,kind,seed;uniform float uTime,uSpread,uScale,uVolume;varying vec3 vTint;varying float vKind,vPulse;
+attribute vec3 tint,offset;attribute float radius,kind,seed;uniform float uTime,uSpread,uScale,uVolume,uBeat;varying vec3 vTint;varying float vKind,vPulse;
 void main(){
  vec3 p=position;
  float reveal=1.;
@@ -537,6 +609,7 @@ void main(){
  vTint=mix(vTint,santaTint,blend);
  float diameter=mix(radius*(kind==3.?2.5:1.),(.014+.011*seed)*santaGrain,blend);
  vKind=mix(vKind,0.,blend);
+ vPulse*=1.+uBeat*(kind==1.?1.3:kind==2.?.55:.32);
  vPulse*=reveal;
  gl_Position=projectionMatrix*mv;
  if(reveal==0.)gl_Position=vec4(2.,2.,2.,1.);
@@ -601,6 +674,44 @@ const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.he
 let halo=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(glowCanvas),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.setScalar(1.38);star.add(halo);
 const snowGeo=new THREE.BufferGeometry(),flakes=[];for(let j=0;j<(mobile?350:780);j++)flakes.push((rand()-.5)*28,(rand()-.5)*15,(rand()-.5)*10);snowGeo.setAttribute('position',new THREE.Float32BufferAttribute(flakes,3));
 const snow=new THREE.Points(snowGeo,new THREE.ShaderMaterial({uniforms,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:`uniform float uTime,uScale;varying float alpha;void main(){vec3 p=position;float f=fract(p.x*32.718);p.y=mod(p.y-uTime*(.08+.13*f)+7.5,15.)-7.5;p.x+=.18*sin(uTime*.32+p.y);vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=clamp((.008+.025*f*f)*uScale/-v.z,1.,6.);alpha=.2+.5*f;}`,fragmentShader:'varying float alpha;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(.78,.88,.81,alpha*max(0.,1.-d*d));}'}));snow.frustumCulled=false;scene.add(snow);
+// Fireworks paint on a transparent 2D layer above the tree.
+const fxCanvas=$('fx'),fxContext=fxCanvas.getContext('2d'),fxParticles=[],FX_COLORS=[[1,.84,.42],[.45,.95,.78],[.98,.62,.78],[.72,.85,1]];
+let fxWidth=0,fxHeight=0,lastFireworks=-10;
+function sizeFx(){
+ const w=view.clientWidth,h=view.clientHeight,ratio=Math.min(devicePixelRatio||1,2);
+ fxCanvas.width=Math.round(w*ratio);fxCanvas.height=Math.round(h*ratio);
+ fxContext.setTransform(ratio,0,0,ratio,0,0);fxWidth=w;fxHeight=h;
+ fxParticles.length=0;fxContext.clearRect(0,0,w,h);
+}
+function spawnFireworkBurst(){
+ if(fxWidth===0)return;
+ const cx=fxWidth*(.18+rand()*.64),cy=fxHeight*(.10+rand()*.32);
+ const color=FX_COLORS[Math.floor(rand()*FX_COLORS.length)],count=mobile?34:54;
+ for(let i=0;i<count;i++){
+  const angle=rand()*TAU,speed=(mobile?88:128)*(.55+rand()*.75);
+  fxParticles.push({x:cx,y:cy,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,age:0,life:.85+rand()*.85,size:1+rand()*1.5,color});
+ }
+}
+function launchFireworks(count=3){
+ if(reducedMotion.matches||fxWidth===0)return;
+ if(clock-lastFireworks<1.6)return;
+ lastFireworks=clock;
+ for(let burst=0;burst<count;burst++)setTimeout(()=>{if(!document.hidden)spawnFireworkBurst()},burst*240);
+}
+function updateFireworks(dt){
+ if(!fxParticles.length)return;
+ fxContext.clearRect(0,0,fxWidth,fxHeight);
+ fxContext.globalCompositeOperation='lighter';
+ for(let i=fxParticles.length-1;i>=0;i--){
+  const p=fxParticles[i],fade=1-p.age/p.life;
+  if(fade<=0){fxParticles.splice(i,1);continue}
+  p.age+=dt;p.vy+=55*dt;p.vx*=1-dt*.85;p.vy*=1-dt*.85;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  fxContext.strokeStyle=`rgba(${Math.round(p.color[0]*255)},${Math.round(p.color[1]*255)},${Math.round(p.color[2]*255)},${(fade*fade*.9).toFixed(3)})`;
+  fxContext.lineWidth=p.size;
+  fxContext.beginPath();fxContext.moveTo(p.x-p.vx*.03,p.y-p.vy*.03);fxContext.lineTo(p.x,p.y);fxContext.stroke();
+ }
+ if(!fxParticles.length)fxContext.clearRect(0,0,fxWidth,fxHeight);
+}
 // Quarter-resolution Gaussian bloom keeps the fine grain of the original particles.
 const post=new THREE.Scene(),ortho=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
 const target=()=>new THREE.WebGLRenderTarget(1,1,{depthBuffer:false});
@@ -611,26 +722,61 @@ const composite=new THREE.ShaderMaterial({uniforms:{baseImg:{value:base.texture}
 const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),blurMat);post.add(quad);
 function render(){if(!$('bloom').checked){renderer.render(scene,camera);return}renderer.setRenderTarget(base);renderer.render(scene,camera);quad.material=blurMat;blurMat.uniforms.src.value=base.texture;blurMat.uniforms.dir.value.set(1.2/blurX.width,0);renderer.setRenderTarget(blurX);renderer.render(post,ortho);blurMat.uniforms.src.value=blurX.texture;blurMat.uniforms.dir.value.set(0,1.2/blurY.height);renderer.setRenderTarget(blurY);renderer.render(post,ortho);quad.material=composite;renderer.setRenderTarget(null);renderer.render(post,ortho)}
 const aurora=$('aurora'),auroraContext=aurora.getContext('2d');
-const curtains=[
- {phase:1.3,level:.28,span:.30,strength:.72,color:[127,102,255]},
- {phase:3.4,level:.35,span:.39,strength:.73,color:[56,141,239]},
- {phase:0,level:.44,span:.37,strength:.95,color:[51,243,173]}
-];
-for(const curtain of curtains){
- const strip=document.createElement('canvas');strip.width=1;strip.height=128;
- const context=strip.getContext('2d'),ramp=context.createLinearGradient(0,0,0,128);
- const [r,g,b]=curtain.color;
- for(const [stop,alpha] of [[0,0],[.28,.018],[.57,.10],[.82,.26],[.94,.61],[1,0]]){
-  ramp.addColorStop(stop,`rgba(${r},${g},${b},${alpha})`);
+const SCENE_THEMES={
+ aurora:{curtains:[
+  {phase:1.3,level:.28,span:.30,strength:.72,color:[127,102,255]},
+  {phase:3.4,level:.35,span:.39,strength:.73,color:[56,141,239]},
+  {phase:0,level:.44,span:.37,strength:.95,color:[51,243,173]}
+ ]},
+ snow:{curtains:[
+  {phase:.9,level:.36,span:.28,strength:.34,color:[96,138,214]},
+  {phase:2.8,level:.43,span:.33,strength:.28,color:[138,176,235]},
+  {phase:4.7,level:.31,span:.25,strength:.24,color:[184,208,248]}
+ ]},
+ hearth:{curtains:[
+  {phase:1.1,level:.70,span:.32,strength:.42,color:[255,132,42]},
+  {phase:3.0,level:.78,span:.27,strength:.34,color:[255,92,28]},
+  {phase:5.2,level:.64,span:.22,strength:.28,color:[255,186,92]}
+ ]}
+};
+let curtains=SCENE_THEMES[savedScene].curtains.map(curtain=>({...curtain}));
+function buildCurtainStrips(){
+ for(const curtain of curtains){
+  const strip=document.createElement('canvas');strip.width=1;strip.height=128;
+  const context=strip.getContext('2d'),ramp=context.createLinearGradient(0,0,0,128);
+  const [r,g,b]=curtain.color;
+  for(const [stop,alpha] of [[0,0],[.28,.018],[.57,.10],[.82,.26],[.94,.61],[1,0]]){
+   ramp.addColorStop(stop,`rgba(${r},${g},${b},${alpha})`);
+  }
+  context.fillStyle=ramp;context.fillRect(0,0,1,128);
+  curtain.strip=strip;
  }
- context.fillStyle=ramp;context.fillRect(0,0,1,128);
- curtain.strip=strip;
 }
+buildCurtainStrips();
 function curtainRidge(x,time,phase){
  return .106*Math.sin(6.8*x+phase+time*.26)
   +.063*Math.sin(13*x+phase*.6-time*.33)
   +.028*Math.sin(24*x-phase+time*.39)
   +.05*Math.cos(3*x-time*.16);
+}
+const meteors=[];let nextMeteorAt=4.5;
+function drawMeteors(time,w,h){
+ if(time>nextMeteorAt){
+  meteors.push({t0:time,life:1.1+rand()*.7,x:rand()*w*.86,y:rand()*h*.3,vx:(rand()>.5?-1:1)*(w*.10),vy:h*(.16+rand()*.10)});
+  nextMeteorAt=time+5+rand()*7;
+ }
+ for(let i=meteors.length-1;i>=0;i--){
+  const m=meteors[i],p=(time-m.t0)/m.life;
+  if(p>=1){meteors.splice(i,1);continue}
+  const x=m.x+m.vx*p,y=m.y+m.vy*p,alpha=Math.sin(Math.PI*p);
+  const gradient=auroraContext.createLinearGradient(x-m.vx*.11,y-m.vy*.11,x,y);
+  gradient.addColorStop(0,'rgba(255,244,214,0)');
+  gradient.addColorStop(1,`rgba(255,244,214,${(.85*alpha).toFixed(3)})`);
+  auroraContext.globalAlpha=alpha;
+  auroraContext.strokeStyle=gradient;auroraContext.lineWidth=1.6;
+  auroraContext.beginPath();auroraContext.moveTo(x-m.vx*.11,y-m.vy*.11);auroraContext.lineTo(x,y);auroraContext.stroke();
+  auroraContext.fillStyle='#fff6d8';auroraContext.beginPath();auroraContext.arc(x,y,1.4,0,TAU);auroraContext.fill();
+ }
 }
 function drawAurora(time){
  const w=aurora.width,h=aurora.height;
@@ -648,7 +794,17 @@ function drawAurora(time){
    auroraContext.drawImage(strip,col,edge-curtainHeight,2.25,curtainHeight);
   }
  }
+ drawMeteors(time,w,h);
  auroraContext.globalAlpha=1;
+}
+function applyScene(name){
+ if(!SCENE_THEMES[name])return;
+ main.dataset.scene=name;
+ curtains=SCENE_THEMES[name].curtains.map(curtain=>({...curtain}));
+ buildCurtainStrips();
+ drawAurora(auroraTime);
+ heavens(view.clientWidth,view.clientHeight,Math.min(dpr,2));
+ saveSettings({scene:name});
 }
 function mountCodeReel(){
  const source=$('treeScript').textContent;
@@ -656,8 +812,8 @@ function mountCodeReel(){
   ['function particle(', '\nconst green='],
   ['function starPath(', '\nconst traceGLSL='],
   ['  float height=clamp(', '\n float f=uSpread'],
-  ['function curtainRidge(', '\nfunction drawAurora'],
-  ['const curtains=', '\nfor(const curtain of curtains)']
+  ['function curtainRidge(', '\nconst meteors='],
+  ['const SCENE_THEMES=', '\nlet curtains=']
  ];
  const code=excerpts.map(([start,end])=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start))).trim()).join('\n\n');
  const pre=document.createElement('pre');
@@ -679,6 +835,15 @@ mountCodeReel();
 // The star field and sparse constellations are drawn once per resize.
 function heavens(w,h,ratio){
  let c=$('sky'),g=c.getContext('2d');c.width=w*ratio;c.height=h*ratio;g.scale(ratio,ratio);
+ if(main.dataset.scene==='snow'){
+  const mx=w*.14,my=h*.17,mr=Math.min(w,h)*.05;
+  const glow=g.createRadialGradient(mx,my,0,mx,my,mr*3.4);
+  glow.addColorStop(0,'rgba(226,236,255,.52)');glow.addColorStop(.4,'rgba(180,205,255,.14)');glow.addColorStop(1,'rgba(180,205,255,0)');
+  g.fillStyle=glow;g.beginPath();g.arc(mx,my,mr*3.4,0,TAU);g.fill();
+  const body=g.createRadialGradient(mx-mr*.35,my-mr*.35,mr*.12,mx,my,mr);
+  body.addColorStop(0,'#f6f8ff');body.addColorStop(.65,'#dde5fa');body.addColorStop(1,'#c6d1ee');
+  g.globalAlpha=.92;g.fillStyle=body;g.beginPath();g.arc(mx,my,mr,0,TAU);g.fill();g.globalAlpha=1;
+ }
  let state=936;const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
  for(let i=0;i<w*h/2900;i++){let x=random()*w,y=random()*h,bright=random();g.fillStyle='rgba(221,210,167,'+(.12+.55*bright)+')';g.beginPath();g.arc(x,y,bright>.97?1.45:.3+random()*.62,0,TAU);g.fill();if(bright>.98){g.fillRect(x-3,y-.35,6,.7);g.fillRect(x-.35,y-3,.7,6)}}
  for(let path of [[[.08,.39],[.111,.354],[.144,.373],[.169,.319]],[[.78,.31],[.807,.339],[.841,.283],[.873,.299],[.892,.245]],[[.136,.713],[.168,.682],[.197,.702]],[[.81,.671],[.84,.65],[.862,.691]]]){g.strokeStyle='#a58e572e';g.beginPath();path.forEach(([x,y],j)=>j?g.lineTo(w*x,h*y):g.moveTo(w*x,h*y));g.stroke();for(let [x,y] of path){g.fillStyle='#b4a377a0';g.beginPath();g.arc(w*x,h*y,1.4,0,TAU);g.fill()}}
@@ -690,6 +855,7 @@ function resize(){
  if(w===0||h===0)return;
  renderer.setPixelRatio(dpr);
  renderer.setSize(w,h,false);
+ sizeFx();
  camera.aspect=w/h;
  const framingShift=w<=650&&camera.aspect<.55?.074:.058;
  camera.setViewOffset(w,h,0,h*framingShift,w,h);
@@ -713,9 +879,42 @@ const pointers=new Map();let dragged=false,pinchDist=0,downX=0,downY=0,burstAt=-
 function zoomBy(f){targetZoom=clamp(targetZoom*f,.69,1.75)}
 function tiltBy(angle){targetPitch=clamp(targetPitch+angle,-.30,.49)}
 function reset(){cursorNdc.set(0,.158);targetYaw=yaw+Math.atan2(-Math.sin(yaw),Math.cos(yaw));targetPitch=hoverX=hoverY=0;targetZoom=1;burstAt=-10}
-function burst(){burstAt=clock}
+function burst(){burstAt=clock;setTimeout(()=>launchFireworks(3),1000)}
 const ray=new THREE.Raycaster(),treeInv=new THREE.Matrix4(),testRay=new THREE.Ray();
 function onTree(x,y){ray.setFromCamera(new THREE.Vector2(x/view.clientWidth*2-1,1-y/view.clientHeight*2),camera);treeInv.copy(tree.matrixWorld).invert();testRay.copy(ray.ray).applyMatrix4(treeInv);for(let j=0;j<=18;j++){let t=j/18,center=new THREE.Vector3(0,-2.13+4.69*t,0);if(testRay.distanceToPoint(center)<1.82*Math.pow(1-t,.82)+.12)return true}return false}
+const ornamentPoint=new THREE.Vector3();
+function ornamentAt(x,y){
+ ray.setFromCamera(new THREE.Vector2(x/view.clientWidth*2-1,1-y/view.clientHeight*2),camera);
+ treeInv.copy(tree.matrixWorld).invert();testRay.copy(ray.ray).applyMatrix4(treeInv);
+ let best=-1,bestDistance=Infinity;
+ for(let i=0;i<ornaments.length;i++){
+  const ornament=ornaments[i];ornamentPoint.set(ornament.x,ornament.y,ornament.z);
+  if(testRay.distanceToPoint(ornamentPoint)>ornament.size*1.7)continue;
+  const along=testRay.origin.distanceTo(ornamentPoint);
+  if(along<bestDistance){bestDistance=along;best=i}
+ }
+ return best;
+}
+const starScreen=new THREE.Vector3(),ORNAMENT_SCALE=[72,74,76,79,81,84,86,88,91,93,96,98];
+function hitStar(x,y){
+ if(!star.visible)return false;
+ starScreen.copy(star.position).project(camera);
+ const sx=(starScreen.x*.5+.5)*view.clientWidth,sy=(-starScreen.y*.5+.5)*view.clientHeight;
+ return Math.hypot(sx-x,sy-y)<Math.max(34,view.clientWidth*.04);
+}
+function popNote(x,y){
+ const span=document.createElement('span');span.className='note-pop';span.textContent='♪';
+ span.style.left=x+'px';span.style.top=y+'px';
+ span.addEventListener('animationend',()=>span.remove());
+ main.append(span);
+}
+function pickedOrnament(index,x,y){
+ const ornament=ornaments[index];if(!ornament)return;
+ const height=clamp((ornament.y+2.1)/4.5,0,1);
+ const midi=ORNAMENT_SCALE[Math.round(height*(ORNAMENT_SCALE.length-1))];
+ if(window.ChristmasMusic&&window.ChristmasMusic.note)window.ChristmasMusic.note(midi,.42);
+ popNote(x,y);
+}
 function pinchDistance(){
  const [a,b]=pointers.values();
  return b?Math.hypot(a[0]-b[0],a[1]-b[1]):0;
@@ -726,7 +925,17 @@ function releasePointer(e){
 }
 view.onpointerdown=e=>{if(e.button!==0)return;if(following)aimCursor(e.clientX,e.clientY);view.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===1){downX=e.clientX;downY=e.clientY;dragged=false}else{dragged=true;pinchDist=pinchDistance()}};
 view.onpointermove=e=>{let old=pointers.get(e.pointerId),x=e.clientX,y=e.clientY;if(following&&pointers.size<2)aimCursor(x,y);if(!old){if(!following&&e.pointerType==='mouse'){hoverX=x/innerWidth-.5;hoverY=y/innerHeight-.5}return}pointers.set(e.pointerId,[x,y]);if(pointers.size>1){let d=pinchDistance();if(d>0&&pinchDist>0)zoomBy(d/pinchDist);pinchDist=d;return}if(Math.hypot(x-downX,y-downY)>5)dragged=true;if(dragged&&!following){targetYaw+=(x-old[0])*.009;tiltBy((y-old[1])*.004)}};
-view.onpointerup=e=>{if(!dragged&&pointers.has(e.pointerId)&&(following||onTree(e.clientX,e.clientY)))burst();releasePointer(e)};
+view.onpointerup=e=>{
+ if(!dragged&&pointers.has(e.pointerId)){
+  if(!following){
+   const picked=ornamentAt(e.clientX,e.clientY);
+   if(picked>=0){pickedOrnament(picked,e.clientX,e.clientY);releasePointer(e);return}
+   if(hitStar(e.clientX,e.clientY)){launchFireworks(4);releasePointer(e);return}
+  }
+  if(following||onTree(e.clientX,e.clientY))burst();
+ }
+ releasePointer(e);
+};
 view.onlostpointercapture=view.onpointercancel=releasePointer;
 view.onpointerleave=()=>{hoverX=hoverY=0};view.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-120,120)*.0015))},{passive:false});
 view.onkeydown=e=>{
@@ -744,7 +953,103 @@ view.onkeydown=e=>{
   else zoomBy(e.key==='-'?.91:1.1);
  }
 };
-$('resetBtn').onclick=reset;$('settings').onclick=()=>{let panel=$('panel');panel.hidden=!panel.hidden;$('settings').setAttribute('aria-expanded',String(!panel.hidden))};document.addEventListener('pointerdown',e=>{if(!e.target.closest('#panel,#settings')){$('panel').hidden=true;$('settings').setAttribute('aria-expanded','false')}});
+$('resetBtn').onclick=reset;$('settings').onclick=()=>{let panel=$('panel');panel.hidden=!panel.hidden;$('settings').setAttribute('aria-expanded',String(!panel.hidden))};document.addEventListener('pointerdown',e=>{if(!e.target.closest('#panel,#settings,#qrModal')){$('panel').hidden=true;$('settings').setAttribute('aria-expanded','false')}});
+// Personalized greeting, saved in this browser and shareable through the URL.
+const CARD_KEY='christmas-tree.card';
+let card={to:'',msg:''};
+try{const stored=JSON.parse(localStorage.getItem(CARD_KEY));if(stored)card=stored}catch{}
+const cardParams=new URLSearchParams(location.search);
+if(cardParams.has('to'))card.to=cardParams.get('to').slice(0,24);
+if(cardParams.has('msg'))card.msg=cardParams.get('msg').slice(0,60);
+if(cardParams.has('to')||cardParams.has('msg')){try{localStorage.setItem(CARD_KEY,JSON.stringify(card))}catch{}}
+const toInput=$('toInput'),wishInput=$('wishInput'),dedication=$('dedication'),wishLine=$('wishLine');
+toInput.value=card.to||'';wishInput.value=card.msg||'';
+function applyCard(){
+ const to=toInput.value.trim(),wish=wishInput.value.trim();
+ dedication.textContent=to?'致 · '+to:'';dedication.hidden=!to;
+ wishLine.textContent=wish;wishLine.hidden=!wish;
+ document.title=to?'Merry Christmas · '+to:'Christmas Tree · Merry Christmas';
+}
+function saveCard(){try{localStorage.setItem(CARD_KEY,JSON.stringify({to:toInput.value.trim(),msg:wishInput.value.trim()}))}catch{}}
+toInput.addEventListener('input',()=>{applyCard();saveCard()});
+wishInput.addEventListener('input',()=>{applyCard();saveCard()});
+applyCard();
+function shareUrl(){
+ const url=new URL(location.href);url.hash='';
+ const params=new URLSearchParams(),to=toInput.value.trim(),wish=wishInput.value.trim();
+ if(to)params.set('to',to);if(wish)params.set('msg',wish);
+ url.search=params.toString();return url.toString();
+}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);return true}catch{}
+ try{
+  const field=document.createElement('textarea');field.value=text;field.style.position='fixed';field.style.opacity='0';
+  document.body.append(field);field.select();const ok=document.execCommand('copy');field.remove();return ok;
+ }catch{return false}
+}
+$('copyCard').onclick=async()=>{
+ if(location.protocol==='file:'){notice('请先运行 node serve.cjs，用局域网地址打开后再复制贺卡链接。',7000);return}
+ notice(await copyText(shareUrl())?'贺卡链接已复制，发给对方就能看到同样的祝福。':'复制失败，请手动复制浏览器地址栏。',6000);
+};
+// Scene theme radios and saved motion mode.
+for(const input of document.querySelectorAll('input[name="scene"]')){
+ if(input.value===savedScene)input.checked=true;
+ input.addEventListener('change',()=>applyScene(input.value));
+}
+if(savedSettings.mode==='follow'){$('followMode').checked=true;setMotionMode()}
+$('resetSettings').onclick=()=>{
+ if(!confirm('恢复默认设置并重新加载？贺卡内容会保留。'))return;
+ try{localStorage.removeItem(SETTINGS_KEY);localStorage.removeItem(paletteKey)}catch{}
+ location.reload();
+};
+// QR code for opening the same card on a phone in the same Wi-Fi.
+let qrLibPromise=null;
+function loadQrLib(){
+ if(window.QRCode)return Promise.resolve();
+ if(!qrLibPromise)qrLibPromise=new Promise((resolve,reject)=>{
+  const tag=document.createElement('script');
+  tag.src='https://cdn.jsdelivr.net/npm/qrcode@1.4.4/build/qrcode.min.js';
+  tag.onload=()=>{window.QRCode?resolve():reject(Error('QRCode missing'))};
+  tag.onerror=()=>{tag.remove();qrLibPromise=null;reject(Error('加载失败'))};
+  document.head.append(tag);
+ });
+ return qrLibPromise;
+}
+const qrModal=$('qrModal'),qrCanvas=$('qrCanvas'),qrHint=$('qrHint'),qrHintDefault=qrHint.textContent;
+let qrReturnFocus=null;
+function closeQr(){
+ if(qrModal.hidden)return;
+ qrModal.hidden=true;
+ if(qrReturnFocus&&document.contains(qrReturnFocus))qrReturnFocus.focus();
+}
+async function openQr(){
+ if(location.protocol==='file:'){notice('请先运行 node serve.cjs，用局域网地址打开后再扫码。',7000);return}
+ const url=shareUrl();
+ qrReturnFocus=document.activeElement;
+ qrModal.hidden=false;$('qrUrl').textContent=url;
+ const context=qrCanvas.getContext('2d');context.fillStyle='#f4edd9';context.fillRect(0,0,qrCanvas.width,qrCanvas.height);
+ const localAddress=/^(localhost|127\.\d+\.\d+\.\d+|0\.0\.0\.0)$/i.test(location.hostname);
+ qrHint.dataset.warn=String(localAddress);
+ qrHint.textContent=localAddress?'当前地址是 localhost，手机无法访问。请用电脑的局域网 IP 打开本页后再扫码。':qrHintDefault;
+ try{
+  await loadQrLib();
+  await new Promise((resolve,reject)=>QRCode.toCanvas(qrCanvas,url,{width:200,margin:2,color:{dark:'#07110e',light:'#f4edd9'}},error=>error?reject(error):resolve()));
+ }catch{
+  qrHint.dataset.warn='true';
+  qrHint.textContent='二维码组件加载失败，请检查网络，或点击“复制链接”。';
+ }
+ if(!qrModal.hidden)$('qrClose').focus();
+}
+$('qrBtn').onclick=openQr;
+$('qrClose').onclick=closeQr;
+$('qrCopy').onclick=async()=>{notice(await copyText(shareUrl())?'链接已复制。':'复制失败，请手动复制。',5000)};
+qrModal.addEventListener('pointerdown',e=>{if(e.target===qrModal)closeQr()});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(!qrModal.hidden){closeQr();return}
+ const panel=$('panel');
+ if(!panel.hidden){panel.hidden=true;$('settings').setAttribute('aria-expanded','false');$('settings').focus()}
+});
 if(!document.fullscreenEnabled)$('fullBtn').hidden=true;$('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{notice('此浏览器暂时无法切换全屏。')}};
 let noticeTimer;function notice(s,delay=4800){clearTimeout(noticeTimer);msg.textContent=s;if(delay)noticeTimer=setTimeout(()=>msg.textContent='',delay)}
 // Camera frames remain in this browser. The pinned model and WASM load on demand.
@@ -771,13 +1076,29 @@ $('cam').onclick=async()=>{
   async function detect(){if(camSession!==s)return;try{if(!document.hidden&&video.readyState>=2&&video.currentTime!==last){last=video.currentTime;s.busy=true;await hands.send({image:video})}}catch{if(camSession===s){stopCamera();notice('手势模型启动失败，请检查网络和浏览器的 WebGL 支持后重试。',8500)}}finally{s.busy=false;if(camSession!==s)hands.close().catch(()=>{});else s.timer=setTimeout(detect,mobile?95:70)}}detect()
  }catch(e){if(camSession!==s)return;stopCamera();notice(e.name==='NotAllowedError'?'摄像头权限未开启。可在浏览器中允许摄像头后重试。':e.name==='NotFoundError'?'未找到摄像头。可继续使用鼠标或触控。':'无法启动手势控制，请检查摄像头及网络连接。',8000)}
 };addEventListener('pagehide',stopCamera);
-let previous=performance.now(),smoothSpread=0,slowFrames=0;
+let previous=performance.now(),smoothSpread=0,slowFrames=0,introCelebrated=false,beatData=null,beatValue=0,beatPeak=.016;
 document.addEventListener('visibilitychange',()=>{previous=performance.now()});
+function updateBeat(dt){
+ let target=0;
+ const analyser=window.ChristmasMusic&&window.ChristmasMusic.analyser;
+ if(analyser){
+  if(!beatData||beatData.length!==analyser.fftSize)beatData=new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(beatData);
+  let sum=0;
+  for(let i=0;i<beatData.length;i++){const v=(beatData[i]-128)/128;sum+=v*v}
+  const rms=Math.sqrt(sum/beatData.length);
+  beatPeak=Math.max(rms,beatPeak*Math.exp(-dt*.35),.008);
+  target=clamp((rms/beatPeak-.3)*1.6,0,1);
+ }
+ beatValue=mix(beatValue,target,1-Math.exp(-dt*(target>beatValue?34:8)));
+ uniforms.uBeat.value=beatValue;
+}
 function frame(now){requestAnimationFrame(frame);let elapsed=Math.max(0,(now-previous)/1000);previous=now;if(document.hidden)return;let dt=Math.min(elapsed,.05);clock+=dt;paletteWeights.lerp(paletteTarget,1-Math.exp(-5*dt));let easing=1-Math.exp(-7*dt);
  if(introClock<introDuration){
   introClock=Math.min(introDuration,introClock+elapsed);
   if(introClock>=drawEnd)main.removeAttribute('data-intro');
  }
+ if(!introCelebrated&&introClock>=drawEnd){introCelebrated=true;if(!following)launchFireworks(2)}
  uniforms.uIntro.value=introClock;
  if(backgroundMotion.checked){
   auroraTime+=dt;
@@ -791,6 +1112,7 @@ function frame(now){requestAnimationFrame(frame);let elapsed=Math.max(0,(now-pre
  camera.lookAt(0,0,0);
  camera.updateMatrixWorld();
  updateFollower(dt);
+ updateBeat(dt);
  let age=clock-burstAt,burstValue=age<.65?1-Math.pow(1-age/.65,3):age<1.2?1:Math.max(0,1-(age-1.2)/1.75);
  burstValue=burstValue*burstValue*(3-2*burstValue);
  smoothSpread=mix(smoothSpread,Math.max(handSpread,burstValue),1-Math.exp(-9*dt));
@@ -808,9 +1130,9 @@ function frame(now){requestAnimationFrame(frame);let elapsed=Math.max(0,(now-pre
  const starSize=ignition*(.69+.31*ease(tracing,.76,1)+.25*landing);
  star.scale.setScalar(starSize*(1-smoothSpread*.64)*(1-uniforms.uFollow.value));
  star.visible=uniforms.uFollow.value<.999&&ignition>0;
- halo.material.opacity=clamp(.57+.12*Math.sin(clock*1.6)+.22*(1-tracing)+.35*landing,0,1);
+ halo.material.opacity=clamp(.57+.12*Math.sin(clock*1.6)+.22*(1-tracing)+.35*landing+.18*beatValue,0,1);
  comet.visible=introClock>drawStart&&introClock<introDuration;
- snow.visible=$('snowToggle').checked;render()
+ snow.visible=$('snowToggle').checked;updateFireworks(dt);render()
 }requestAnimationFrame(frame);
 </script>
 <script>
@@ -819,16 +1141,41 @@ function frame(now){requestAnimationFrame(frame);let elapsed=Math.max(0,(now-pre
  const button=document.getElementById('musicBtn');
  const message=document.getElementById('msg');
  const audioError='暂时无法播放圣诞音乐，请点击音乐按钮重试。';
- const bars=[
-  ['C','E5 E5 E5:2'],['C','E5 E5 E5:2'],['C','E5 G5 C5:1.5 D5:.5'],['C','E5:4'],
-  ['F','F5 F5 F5:1.5 F5:.5'],['C','F5 E5 E5 E5:.5 E5:.5'],['G','E5 D5 D5 E5'],['G','D5:2 G5:2'],
-  ['C','E5 E5 E5:2'],['C','E5 E5 E5:2'],['C','E5 G5 C5:1.5 D5:.5'],['C','E5:4'],
-  ['F','F5 F5 F5:1.5 F5:.5'],['C','F5 E5 E5 E5:.5 E5:.5'],['G','G5 G5 F5 D5'],['C','C5:4']
- ];
+ const SETTINGS_KEY='christmas-tree.settings';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(SETTINGS_KEY))||{}}catch{}
+ const persist=patch=>{
+  let next={};try{next=JSON.parse(localStorage.getItem(SETTINGS_KEY))||{}}catch{}
+  Object.assign(next,patch);saved=next;
+  try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(next))}catch{}
+ };
  const pitchClass={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
  const chordRoots={C:48,F:41,G:43};
- const beat=60/148;
- let context,master,bell,endCue,started=false,changing=false;
+ const TRACKS={
+  jingle:{
+   name:'铃儿响叮当',beat:60/148,
+   bars:[
+    ['C','E5 E5 E5:2'],['C','E5 E5 E5:2'],['C','E5 G5 C5:1.5 D5:.5'],['C','E5:4'],
+    ['F','F5 F5 F5:1.5 F5:.5'],['C','F5 E5 E5 E5:.5 E5:.5'],['G','E5 D5 D5 E5'],['G','D5:2 G5:2'],
+    ['C','E5 E5 E5:2'],['C','E5 E5 E5:2'],['C','E5 G5 C5:1.5 D5:.5'],['C','E5:4'],
+    ['F','F5 F5 F5:1.5 F5:.5'],['C','F5 E5 E5 E5:.5 E5:.5'],['G','G5 G5 F5 D5'],['C','C5:4']
+   ]
+  },
+  wish:{
+   name:'我们祝你圣诞快乐',beat:60/116,
+   bars:[
+    ['C','G4 C5 C5 D5 C5 B4 A4 A4:2'],
+    ['C','A4 D5 D5 E5 D5 C5 B4 G4:2'],
+    ['G','B4 E5 E5 F5 E5 D5 C5 A4:2'],
+    ['G','G4 G4 A4 D5'],
+    ['C','B4 C5:3']
+   ]
+  }
+ };
+ const clampVolume=value=>Math.min(100,Math.max(0,value));
+ let track=TRACKS[saved.track]?saved.track:'jingle';
+ let volume=typeof saved.volume==='number'?clampVolume(saved.volume):70;
+ let context,master,effects,analyser,bell,endCue,started=false,changing=false,generation=0;
+ const sources=new Set();
 
  function createBell(){
   // A softly struck C5 sample is pitched up or down for each note.
@@ -847,51 +1194,76 @@ function frame(now){requestAnimationFrame(frame);let elapsed=Math.max(0,(now-pre
   }
   return buffer;
  }
+ function volumeGain(){return Math.pow(volume/100,1.5)*.78}
+ function applyGains(){
+  if(master)master.gain.value=button.getAttribute('aria-pressed')==='true'?volumeGain():0;
+  if(effects)effects.gain.value=volumeGain()*1.15;
+ }
  function connectMusic(){
   const AudioEngine=window.AudioContext||window.webkitAudioContext;
   context=new AudioEngine();
   master=context.createGain();
-  master.gain.value=.44;
-  master.connect(context.destination);
+  effects=context.createGain();
+  analyser=context.createAnalyser();
+  analyser.fftSize=256;
+  analyser.smoothingTimeConstant=.55;
+  master.connect(analyser);
+  effects.connect(analyser);
   const delay=context.createDelay(.4),echo=context.createGain();
   delay.delayTime.value=.165;
   echo.gain.value=.14;
-  master.connect(delay).connect(echo).connect(context.destination);
+  master.connect(delay).connect(echo).connect(analyser);
+  analyser.connect(context.destination);
   bell=createBell();
   endCue=context.createBuffer(1,1,context.sampleRate);
+  applyGains();
+  if(window.ChristmasMusic)window.ChristmasMusic.analyser=analyser;
  }
- function ring(note,time,level){
+ function ring(note,time,level,node){
+  if(!context)return;
   const sound=context.createBufferSource(),gain=context.createGain();
   sound.buffer=bell;
   sound.playbackRate.value=2**((note-72)/12);
   gain.gain.value=level;
-  sound.connect(gain).connect(master);
-  sound.onended=()=>gain.disconnect();
+  sound.connect(gain).connect(node||master);
+  sources.add(sound);
+  sound.onended=()=>{sources.delete(sound);gain.disconnect()};
   sound.start(time);
+ }
+ function stopLoop(){
+  generation++;
+  for(const source of sources){try{source.stop()}catch{}}
+  sources.clear();
+  started=false;
  }
  function updateButton(playing){
   button.setAttribute('aria-pressed',String(playing));
-  button.title=playing?'暂停 Jingle Bells':started?'继续播放 Jingle Bells':'播放 Jingle Bells';
+  button.title=(playing?'暂停《':started?'继续播放《':'播放《')+TRACKS[track].name+'》';
+  applyGains();
  }
- function playJingleBells(){
+ function playLoop(){
+  if(!context)return;
+  const run=generation,data=TRACKS[track];
   let time=context.currentTime+.09;
-  for(const [chord,score] of bars){
+  for(const [chord,score] of data.bars){
    const root=chordRoots[chord];
    ring(root,time,.24);
-   ring(root+19,time+beat*.92,.115);
-   ring(root+16,time+beat*1.9,.095);
+   ring(root+19,time+data.beat*.92,.115);
+   ring(root+16,time+data.beat*1.9,.095);
    for(const writtenNote of score.split(' ')){
     const [name,duration='1']=writtenNote.split(':');
     const midi=(Number(name[1])+1)*12+pitchClass[name[0]];
     ring(midi,time,.49);
-    time+=beat*Number(duration);
+    time+=data.beat*Number(duration);
    }
   }
   const end=context.createBufferSource();
   end.buffer=endCue;
   end.connect(master);
-  end.onended=playJingleBells;
+  end.onended=()=>{sources.delete(end);end.disconnect();if(run===generation)playLoop()};
+  sources.add(end);
   end.start(time+.65);
+  started=true;
  }
  button.addEventListener('click',async()=>{
   if(changing)return;
@@ -899,11 +1271,10 @@ function frame(now){requestAnimationFrame(frame);let elapsed=Math.max(0,(now-pre
   try{
    if(!context)connectMusic();
    if(button.getAttribute('aria-pressed')==='true'){
-    await context.suspend();
     updateButton(false);
    }else{
-    await context.resume();
-    if(!started){playJingleBells();started=true}
+    if(context.state==='suspended')await context.resume();
+    if(!started)playLoop();
     updateButton(true);
    }
    if(message.textContent===audioError)message.textContent='';
@@ -914,5 +1285,37 @@ function frame(now){requestAnimationFrame(frame);let elapsed=Math.max(0,(now-pre
    changing=false;
   }
  });
+ const select=document.getElementById('trackSelect');
+ if(select){
+  select.value=track;
+  select.addEventListener('change',()=>{
+   const next=select.value;
+   if(!TRACKS[next]||next===track)return;
+   track=next;persist({track});
+   if(context){stopLoop();if(button.getAttribute('aria-pressed')==='true')playLoop()}
+   updateButton(button.getAttribute('aria-pressed')==='true');
+  });
+ }
+ const volumeInput=document.getElementById('volume');
+ if(volumeInput){
+  volumeInput.value=String(volume);
+  volumeInput.addEventListener('input',()=>{
+   volume=clampVolume(Number(volumeInput.value)||0);
+   persist({volume});
+   applyGains();
+  });
+ }
+ updateButton(false);
+ window.ChristmasMusic={
+  analyser:null,
+  get playing(){return button.getAttribute('aria-pressed')==='true'},
+  note(midi,level=.42){
+   try{
+    if(!context)connectMusic();
+    else if(context.state==='suspended')context.resume().catch(()=>{});
+    ring(midi,context.currentTime+.03,level,effects);
+   }catch{}
+  }
+ };
 })();
 </script></body></html>
